@@ -14,7 +14,6 @@ const BLOG_SLUGS = [
   'openlingo-dark-factory',
   'blind-coder-sighted-reviewer',
   'automated-wiki-generation-hermes-chatgpt',
-  'hermes-open-notebook-podcast-voice-cloning',
 ];
 
 function observe(page: Page) {
@@ -86,7 +85,7 @@ test('posts index lists the blog with tag filters', async ({ page }) => {
   await expect(page.getByTestId('tag-filter-ai')).toBeVisible();
   const cards = page.getByTestId('post-list-card');
   await expect(cards.first()).toBeVisible();
-  await expect(cards).toHaveCount(4);
+  await expect(cards).toHaveCount(3);
   await expectShell(page);
   await expectNoErrors(obs);
 });
