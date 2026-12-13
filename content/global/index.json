@@ -9,12 +9,16 @@
     "color": "default",
     "nav": [
       {
-        "href": "/home",
+        "href": "/",
         "label": "Home"
       },
       {
         "href": "/about",
         "label": "About"
+      },
+      {
+        "href": "/how-i-work",
+        "label": "How I Work"
       },
       {
         "href": "/posts",
@@ -36,8 +40,8 @@
   },
   "theme": {
     "accentCol": "blue",
-    "greyColor": "slate",
-    "font": "nunito",
+    "grayColor": "gray",
+    "font": "geist",
     "darkMode": "dark"
   }
 }

@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { Container, Section } from "@radix-ui/themes";
+import { Container, Section, Box } from "@radix-ui/themes";
 import { MarkdownRenderer } from "../markdown-renderer";
 
 interface ContentBlockData {
@@ -11,12 +11,12 @@ interface ContentBlockData {
 
 export const Content = ({ data }: { data: ContentBlockData }) => {
   return (
-    <Section mt="0" mb="0" pt="0" pb="0">
-      <Container>
-        <MarkdownRenderer content={data.body} />
+    <Section size="2" mb="3" className="vdit-content-section">
+      <Container size="3" px="6">
+        <Box className="vdit-article-content vdit-reading-measure">
+          <MarkdownRenderer content={data.body} />
+        </Box>
       </Container>
     </Section>
   );
 };
-
-

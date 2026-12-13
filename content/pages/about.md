@@ -1,80 +1,129 @@
 ---
 title: About
 blocks:
-  - avatarHeader: Meet the developer
+  - avatarHeader: Senior Engineer & Fractional Tech Lead
     avatarsName: Filip Van den Broeck
     description: >-
-      A seasoned Full Stack Developer with over 15 years of experience in
-      developing high-performance, secure web applications and systems.
-    avatarImage:
-      src: /uploads/main/unnamed.jpg
-      alt: Filip Van den Broeck
-    _template: avatar
+      Senior full-stack engineer and fractional tech lead based in Antwerp.
+      15 years of experience building and maintaining enterprise systems,
+      now combined with a structured, hands-on approach to AI-assisted
+      development.
+    _template: about-header
   - body: >
-      # What I Do Best
+      ## The Story So Far
 
 
-      I build secure, scalable applications, with experience in critical systems
-      for companies like **BNP Paribas Fortis** and my own projects like
-      **DinnerGift**. I focus on **performance**, **security**, and
-      **reliability**. Let's connect to discuss how I can help bring your
-      project to life.
+      I spent most of my career inside enterprise engineering at BNP
+      Paribas Fortis. I worked as a senior developer and later as
+      Technical Lead for the Enablement project within Centric, a
+      financial platform serving more than 100,000 users.
+
+
+      Alongside that work, I built DinnerGift from scratch and ran it as
+      a commercial platform — owning the backend, frontend, architecture,
+      deployment, and long-term maintenance.
+
+
+      Those environments taught me what production responsibility actually
+      means: making trade-offs under delivery pressure, keeping systems
+      understandable over time, and knowing when a technically plausible
+      solution is not yet safe to ship.
+
+
+      ## The Shift
+
+
+      Over the last two years, I have been exploring what changes when AI
+      becomes part of the everyday engineering workflow — not as an
+      autocomplete tool, but as a collaborator that can research,
+      implement, test, review, and document.
+
+
+      I built a workflow in which AI agents handle much of that volume
+      while I remain responsible for architecture, security, quality, and
+      release decisions. The most important lessons have not come from
+      the tasks the agents complete successfully, but from learning where
+      they sound confident while being wrong.
+
+
+      That workflow now shapes how I work. When I join a team as a
+      developer or tech lead, I can also help introduce the useful parts
+      of it — adapted to the team's codebase, constraints, and existing
+      practices.
+
+
+      ### The tools behind my workflow
+
+
+      I run Hermes Agent, an open-source autonomous AI coding platform,
+      as my core development tool. It operates in a persistent loop:
+      receiving tasks, reasoning through them, writing and executing
+      code, reading test output, and self-correcting. The open-weight
+      model is served through [Ollama
+      Cloud](https://ollama.com/cloud). Ollama states that prompt and
+      response content is not stored or logged and is not used for
+      training; vendor documentation should be reviewed against the
+      requirements of each engagement.
+
+
+      Alongside Hermes, I use Claude for visual design review — it can
+      see and score a screenshot, but never touches code. Two AIs, two
+      roles: one implements, one critiques.
+
+
+      ## What This Means for You
+
+
+      I begin with the actual work: understanding the codebase, delivery
+      pressure, technical constraints, and the way the team collaborates.
+
+
+      From that position, I can help improve both the software and the
+      workflow around it. That may include architectural guidance,
+      hands-on implementation, stronger review practices, or introducing
+      AI support where it removes repetitive work without weakening
+      accountability.
+
+
+      The goal is not to maximize AI usage. The goal is to help the team
+      deliver good software more consistently.
+
+
+      If that sounds like what you need, [see how I work](/how-i-work).
     color: ''
     _template: content
-  - title: Why Clients Love Working with Me
+  - title: What I Bring to the Team
     featuresId: workingwithme
     items:
       - icon:
-          name: FaShieldAlt
-          color: blue
-        title: Security-First Approach
-        text: >-
-          I prioritize security at every stage of development, ensuring your
-          application is resilient against modern threats with expertise in
-          applying OWASP standards.
-        richText: ''
-      - icon:
           name: FaCheckCircle
           color: green
-        title: Quality-Driven
+        title: Production Engineering
         text: >-
-          I aim for the highest quality in every project, ensuring the solutions
-          I deliver are functional, secure, reliable, and maintainable.
-        richText: ''
-      - icon:
-          name: FaCommentDots
-          color: orange
-        title: Effective Communication
-        text: >-
-          My clients appreciate my clear and transparent communication, helping
-          them understand their needs and keeping them informed throughout the
-          project.
-        richText: ''
-      - icon:
-          name: FaSmile
-          color: yellow
-        title: Motivated and Positive
-        text: >-
-          I bring a positive attitude and sense of humor, making collaboration
-          enjoyable while staying focused on results.
+          Fifteen years of building and maintaining real systems.
+          Architecture and implementation decisions are grounded in
+          reliability, security, delivery pressure, and long-term
+          maintainability.
         richText: ''
       - icon:
           name: FaUserShield
           color: purple
-        title: Independent and Reliable
+        title: Technical Leadership
         text: >-
-          With experience in developing, deploying, and securing my own
-          projects, I work independently, manage tasks efficiently, and meet
-          deadlines.
+          Clear technical direction without disappearing into
+          abstractions. I contribute to the work, support engineers,
+          make trade-offs explicit, and communicate honestly with
+          product owners and stakeholders.
         richText: ''
       - icon:
-          name: FaPuzzlePiece
-          color: red
-        title: Problem Solver
+          name: FaBrain
+          color: blue
+        title: AI-Augmented Delivery
         text: >-
-          I thrive on tackling complex challenges, whether securing an
-          application or solving tricky development issues, ensuring the job
-          gets done effectively.
+          A structured AI workflow for implementation, testing, review,
+          and documentation. I bring the practices I use in my own
+          production work and adapt them to the team's actual
+          environment.
         richText: ''
     color: tint
     _template: features
@@ -84,92 +133,40 @@ blocks:
       - icon:
           name: FaBuilding
           color: blue
-        title: Senior Full Stack Developer at BNP Paribas Fortis
+        title: Technical Lead — BNP Paribas Fortis / Centric
         text: >-
-          Led the development of a high-performance document and statement
-          archiving system, handling billions of records, while integrating
-          security measures aligned with OWASP standards.
+          Technical Lead for the Enablement project within Centric, a financial
+          platform used by 100,000+ users. Contributed across backend and
+          frontend delivery, architecture decisions, and team quality
+          practices.
         richText: ''
       - icon:
           name: FaGift
           color: green
-        title: Owner and Developer of DinnerGift
+        title: Owner & Full-Stack Developer — DinnerGift
         text: >-
-          Created a platform connecting restaurants and customers for selling
-          and buying gift certificates, using modern web technologies and a
-          security-first mindset.
+          Built end-to-end from concept to production: React/Next.js frontend,
+          Express REST API, MongoDB, and CircleCI CI/CD pipeline. Ran
+          independently for years as a commercial platform.
         richText: ''
       - icon:
-          name: FaProjectDiagram
+          name: FaRobot
           color: orange
-        title: Technical Lead for BNP Paribas Fortis' E-commerce Project
+        title: AI-Augmented Development Workflow
         text: >-
-          Managed the Enablement project responsible for user onboarding to the
-          financial platform Centric, ensuring all features met stringent
-          security requirements.
+          Configured and extended Hermes Agent, an open-source autonomous
+          coding platform, into a production workflow — custom skills,
+          persistent memory, and multi-agent orchestration. Paired with
+          Claude for visual design review, so implementation and critique
+          are handled by separate AIs. Runs on open-weight models via
+          Ollama Cloud.
         richText: ''
     color: tint
-    _template: features
-  - title: Key Skills and Tools
-    featuresId: skills
-    items:
-      - icon:
-          name: FaCode
-          color: blue
-        title: Programming Languages
-        text: 'Java, JavaScript (ES6), Typescript, PHP, C, C++, HTML, CSS, SASS'
-        richText: ''
-      - icon:
-          name: FaReact
-          color: cyan
-        title: Frameworks and Libraries
-        text: >-
-          Spring Boot, Spring Core, React, Redux, Angular, AngularJS, NextJs,
-          Express.js
-        richText: ''
-      - icon:
-          name: FaLock
-          color: red
-        title: Security Practices
-        text: 'OWASP Top 10, Secure Coding, Vulnerability Management'
-        richText: ''
-      - icon:
-          name: FaToolbox
-          color: green
-        title: Development Tools
-        text: >-
-          IntelliJ, Visual Studio Code, Jenkins, Docker, Kubernetes, GIT, Maven,
-          GitHub Actions, CircleCI
-        richText: ''
-      - icon:
-          name: FaDatabase
-          color: orange
-        title: Database Systems
-        text: 'MongoDB, Oracle, H2, MySQL'
-        richText: ''
-      - icon:
-          name: FaClipboardCheck
-          color: purple
-        title: Methodologies
-        text: >-
-          Agile (Scrum, KANBAN), Test-Driven Development (TDD), Behavior-Driven
-          Development (BDD)
-        richText: ''
-      - icon:
-          name: FaVial
-          color: yellow
-        title: Testing and Security Tools
-        text: >-
-          Cypress, Cucumber, Mocha, Chai, JUnit, Mockito, Automated Security
-          Scanning
-        richText: ''
-    color: tint
-    _template: features
+    _template: career-timeline
   - actions:
-      - label: Full CV
+      - label: See how I work
         type: button
-        icon: false
-        link: /fullcv
+        icon: true
+        link: /how-i-work
     _template: actions
 ---
-

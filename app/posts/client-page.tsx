@@ -2,189 +2,158 @@
 import { format } from "date-fns";
 import Link from "next/link";
 import React from "react";
-import { Flex, Box, Heading, Text, Avatar, Card, Container, Section } from '@radix-ui/themes';
-import { BsArrowRight } from "react-icons/bs";
-import { FaTag, FaShieldAlt } from "react-icons/fa";
+import { Flex, Box, Heading, Text, Container, Section } from '@radix-ui/themes';
 import { TagFilterPanel } from "./tag-filter-panel";
-import type { Post, Author } from '.contentlayer/generated';
+import type { Post, Author } from '../../lib/contentlayer';
 
 interface ClientPostProps {
   posts: (Post & { authorData?: Author })[];
   tags: string[];
+  currentTag?: string;
+  totalPostsCount: number;
 }
 
-export default function PostsClientPage({ posts, tags }: ClientPostProps) {
+export default function PostsClientPage({ posts, tags, currentTag, totalPostsCount }: ClientPostProps) {
   return (
     <>
       {/* Blog Header */}
-      <Section mb="8">
-        <Container>
-          <Flex direction="column" align="center" mb="6">
-            <Box mb="4">
-              <FaShieldAlt size="3em" color="var(--accent-9)" />
-            </Box>
-            <Heading as="h1" size="8" mb="4" align="center">
-              Security & Development Blog
+      <Section size="3" mb="4" pt={{ initial: '7', sm: '9' }}>
+        <Container size="3" px="6">
+          <Flex direction="column" align="center" gap="4">
+            <Heading as="h1" size={{ initial: '7', sm: '8' }} weight="bold" align="center" data-testid="posts-heading">
+              Building &amp; Shipping with AI
             </Heading>
-            <Text size="4" color="gray" align="center" style={{ maxWidth: '600px' }}>
-              Stay updated with the latest in web security, development best practices,
-              and insights from the field. Learn how to protect your applications and build secure software.
+            <Text size={{ initial: '4', sm: '5' }} color="gray" align="center" style={{ maxWidth: '600px', lineHeight: '1.6' }}>
+              Notes from real development work: the workflows, failures, and judgment calls involved in building software with AI.
             </Text>
           </Flex>
         </Container>
       </Section>
 
-      <TagFilterPanel tags={tags} />
+      <TagFilterPanel tags={tags} postsCount={totalPostsCount} currentTag={currentTag} />
 
-      <Container>
+      <Container size="3" px="6">
         {posts.length === 0 ? (
           <Flex justify="center" p="8">
             <Text size="4" color="gray">No posts found.</Text>
           </Flex>
         ) : (
           <>
-            {/* Featured Post (OWASP post if it exists) */}
-            {posts.find(post => post.slug.includes('owasp')) && (
-              <Section mb="8">
-                <Heading as="h2" size="6" mb="4" color="red">
-                  🔥 Featured Security Post
-                </Heading>
-                {(() => {
-                  const featuredPost = posts.find(post => post.slug.includes('owasp'));
-                  if (!featuredPost) return null;
+            {/* Strong ruled feature entry */}
+            {(() => {
+              const featuredPost = posts[0];
+              if (!featuredPost) return null;
 
-                  const date = new Date(featuredPost.date);
-                  const formattedDate = !isNaN(date.getTime()) ? format(date, "MMM dd, yyyy") : "";
+              const date = new Date(featuredPost.date);
+              const isoDate = !isNaN(date.getTime()) ? date.toISOString().split("T")[0] : "";
+              const formattedDate = !isNaN(date.getTime()) ? format(date, "MMM d, yyyy") : "";
 
-                  return (
-                    <Card size="3" style={{ background: 'var(--accent-2)', border: '2px solid var(--accent-6)' }}>
-                      <Box p="6">
-                        <Flex align="start" gap="4">
-                          <Box flexShrink="0">
-                            <FaShieldAlt size="2em" color="var(--accent-9)" />
-                          </Box>
-                          <Box flexGrow="1">
-                            <Link href={featuredPost.url}>
-                              <Heading size="5" weight="bold" mb="3" color="red">
-                                {featuredPost.title}
-                              </Heading>
-                            </Link>
-                            {featuredPost.excerpt && (
-                              <Text size="3" color="gray" mb="4" style={{ lineHeight: '1.6' }}>
-                                {featuredPost.excerpt}
-                              </Text>
-                            )}
-                            <Flex align="center" gap="4">
-                              {featuredPost.authorData && (
-                                <Flex align="center" gap="2">
-                                  <Avatar
-                                    src={featuredPost.authorData.avatar}
-                                    alt={featuredPost.authorData.name}
-                                    fallback={featuredPost.authorData.name?.[0] || 'A'}
-                                    size="3"
-                                  />
-                                  <Text size="2" color="gray">
-                                    {featuredPost.authorData.name}
-                                  </Text>
-                                </Flex>
-                              )}
-                              {formattedDate && (
-                                <Text size="2" color="gray">
-                                  {formattedDate}
-                                </Text>
-                              )}
-                              <Box ml="auto">
-                                <Link href={featuredPost.url}>
-                                  <BsArrowRight size="1.2em" />
-                                </Link>
-                              </Box>
-                            </Flex>
-                          </Box>
-                        </Flex>
-                      </Box>
-                    </Card>
-                  );
-                })()}
-              </Section>
-            )}
+              // Calculate reading time (same logic as article page)
+              const rawBody = featuredPost.body.raw || '';
+              const wordCount = rawBody
+                .replace(/```[\s\S]*?```/g, ' ')
+                .replace(/`[^`]+`/g, ' ')
+                .replace(/[#*>\-_~|]/g, ' ')
+                .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+                .replace(/\s+/g, ' ')
+                .trim()
+                .split(' ')
+                .filter((w) => w.length > 0).length;
+              const readingTime = Math.max(1, Math.round(wordCount / 200));
 
-            {/* All Posts */}
+              return (
+                <Box mb="6">
+                  <article className="vdit-feature-entry" data-testid="featured-post-card">
+                    <Link href={featuredPost.url} className="vdit-feature-entry-link">
+                      {/* Case metadata row */}
+                      <div className="vdit-feature-entry-meta">
+                        <span className="vdit-kicker">Case File</span>
+                        {isoDate && (
+                          <time dateTime={isoDate} className="vdit-feature-entry-date">
+                            {formattedDate}
+                          </time>
+                        )}
+                        <span className="vdit-feature-entry-reading">{readingTime} min read</span>
+                      </div>
+
+                      {/* Article title as H2 — page outline is H1 → H2 */}
+                      <Heading as="h2" className="vdit-feature-entry-title">
+                        {featuredPost.title}
+                      </Heading>
+
+                      {/* Excerpt */}
+                      {featuredPost.excerpt && (
+                        <p className="vdit-feature-entry-excerpt">
+                          {featuredPost.excerpt}
+                        </p>
+                      )}
+
+                      {/* Mini workflow rail crop as evidence cue */}
+                      <div className="vdit-feature-entry-cue" aria-hidden="true">
+                        <span className="vdit-system-label">Hermes → Claude → Feedback → Fix</span>
+                        <span className="vdit-human-label">→ Filip decides what ships</span>
+                      </div>
+
+                      {/* Author */}
+                      {featuredPost.authorData && (
+                        <div className="vdit-feature-entry-author">
+                          {featuredPost.authorData.name}
+                        </div>
+                      )}
+
+                      {/* Read the case study */}
+                      <span className="vdit-feature-entry-cta">
+                        Read the case study →
+                      </span>
+                    </Link>
+                  </article>
+                </Box>
+              );
+            })()}
+
+            {/* All Posts — hidden when there's only one post (already shown as featured) */}
+            {posts.length > 1 && (
             <Section>
               <Heading as="h2" size="5" mb="6">
                 All Posts
               </Heading>
-              {posts.map((post) => {
-                const date = new Date(post.date);
-                let formattedDate = "";
-                if (!isNaN(date.getTime())) {
-                  formattedDate = format(date, "MMM dd, yyyy");
-                }
-                return (
-                  <Box mb="4" key={post._id}>
-                    <Card>
-                      <Box p="5">
-                        <Flex align="start" gap="3">
-                          <Box flexGrow="1">
-                            <Flex align="center" mb="2">
-                              <Link href={post.url}>
-                                <Heading size="4" weight="bold">
-                                  {post.title}
-                                </Heading>
-                              </Link>
-                              <Box ml="auto">
-                                <Link href={post.url}>
-                                  <BsArrowRight />
-                                </Link>
-                              </Box>
-                            </Flex>
-
-                            {post.excerpt && (
-                              <Text size="2" color="gray" mb="4" style={{ lineHeight: '1.5' }}>
-                                {post.excerpt}
-                              </Text>
-                            )}
-
-                            <Flex align="center" justify="between">
-                              <Flex align="center" gap="3">
-                                {post.authorData && (
-                                  <Flex align="center" gap="2">
-                                    <Avatar
-                                      src={post.authorData.avatar}
-                                      alt={post.authorData.name}
-                                      fallback={post.authorData.name?.[0] || 'A'}
-                                      size="2"
-                                    />
-                                    <Text size="2" color="gray">
-                                      {post.authorData.name}
-                                    </Text>
-                                  </Flex>
-                                )}
-                                {formattedDate && (
-                                  <Text size="2" color="gray">
-                                    {formattedDate}
-                                  </Text>
-                                )}
-                              </Flex>
-
-                              {post.tags && (
-                                <Flex align="center" gap="2">
-                                  <FaTag size="0.8em" />
-                                  {post.tags.slice(0, 3).map((tag) => (
-                                    <Text key={tag} size="1" weight="bold">
-                                      <Link href={`/posts?tag=${tag}`}>{tag}</Link>
-                                    </Text>
-                                  ))}
-                                </Flex>
-                              )}
-                            </Flex>
-                          </Box>
+              <Flex direction="column" gap="4">
+                {posts.map((post) => {
+                  const date = new Date(post.date);
+                  let formattedDate = "";
+                  if (!isNaN(date.getTime())) {
+                    formattedDate = format(date, "MMM d, yyyy");
+                  }
+                  return (
+                    <Box key={post._id} className="vdit-card" p="5" data-testid="post-list-card">
+                      <Link href={post.url} style={{ textDecoration: 'none', color: 'inherit' }}>
+                        <Heading as="h3" size="4" weight="bold" mb="2">
+                          {post.title}
+                        </Heading>
+                        {post.excerpt && (
+                          <Text as="p" size="2" color="gray" mb="3" style={{ lineHeight: '1.5' }}>
+                            {post.excerpt}
+                          </Text>
+                        )}
+                        <Flex align="center" gap="3">
+                          {post.authorData && (
+                            <Text size="2" color="gray">
+                              {post.authorData.name}
+                            </Text>
+                          )}
+                          {formattedDate && (
+                            <Text size="2" color="gray">
+                              {formattedDate}
+                            </Text>
+                          )}
                         </Flex>
-                      </Box>
-                    </Card>
-                  </Box>
-                );
-              })}
+                      </Link>
+                    </Box>
+                  );
+                })}
+              </Flex>
             </Section>
+            )}
           </>
         )}
       </Container>

@@ -1,8 +1,8 @@
 "use client";
 import { Icon } from "../icon";
-import { Box, Card, Container, Flex, Grid, Heading, Section, Text } from "@radix-ui/themes";
+import { Container, Grid, Heading, Section } from "@radix-ui/themes";
 import { MarkdownRenderer } from "../markdown-renderer";
-// import next link with different name since Link already exists
+import { BsArrowRight } from "react-icons/bs";
 import NextLink from "next/link";
 
 interface FeatureItem {
@@ -28,68 +28,84 @@ interface FeaturesBlockData {
   _template: string;
 }
 
+/** Zero-padded chapter number, e.g. 1 → "01" */
+function chapterNumber(index: number): string {
+  return String(index + 1).padStart(2, '0');
+}
+
 export const Feature = ({
   data,
+  index,
 }: {
   data: FeatureItem;
+  index: number;
 }) => {
   return (
-    <Card>
-      <Flex gap="3" align="start" justify="start">
-        <Icon
-          data={{ size: 'large', ...data.icon }}
-        />
-        <Box>
-          <Text as="div" size="2" weight="bold">
-            {data.title}
-          </Text>
-          <Box pt="2">
-            {data.link && (
-              <NextLink href={data.link}>
-                {data.text}
-              </NextLink>
-            )}
-            {!data.link && (
-              <Text as="div" size="2" color="gray">
-                {data.text}
-              </Text>
-            )}
-          </Box>
-          {data.richText && (
-            <Container>
-              <MarkdownRenderer content={data.richText} />
-            </Container>
-          )}
-          {data.buttonLink && (
-            <Box pt="3">
-              <NextLink href={data.buttonLink.link}>
-                {data.buttonLink.label}
-              </NextLink>
-            </Box>
-          )}
-        </Box>
-      </Flex>
-    </Card >
+    <div className="vdit-chapter-card">
+      {/* Chapter marker + icon row */}
+      <div className="vdit-chapter-header">
+        <span className="vdit-chapter-marker" aria-hidden="true">
+          {chapterNumber(index)}
+        </span>
+        <div className="vdit-chapter-icon" aria-hidden="true">
+          <Icon data={{ size: '3', ...data.icon }} />
+        </div>
+      </div>
+
+      <Heading
+        as="h3"
+        size="4"
+        weight="bold"
+        className="vdit-chapter-title"
+      >
+        {data.title}
+      </Heading>
+
+      <p className="vdit-proof-desc card-content-wrap vdit-chapter-desc">
+        {data.text}
+      </p>
+
+      {data.richText && (
+        <Container>
+          <MarkdownRenderer content={data.richText} />
+        </Container>
+      )}
+
+      {data.buttonLink && (
+        <NextLink
+          href={data.buttonLink.link}
+          className="vdit-chapter-link"
+        >
+          {data.buttonLink.label}
+          <BsArrowRight aria-hidden="true" />
+        </NextLink>
+      )}
+    </div>
   );
 };
 
 export const Features = ({ data }: { data: FeaturesBlockData }) => {
   return (
-    <Section mb="5" pb="10">
-      {data.title && (
-        <Heading as="h2" size="6" mb="4"
-          id={data.featuresId}>
-          {data.title}
-        </Heading>
-      )}
-      <Grid columns={{ initial: '1', sm: '3' }} gap="3">
-        {data.items &&
-          data.items.map((block, i) => (
-            <Feature key={i} data={block} />
-          ))}
-      </Grid>
+    <Section mb="5" pb="10" size="3" className="vdit-section-alt">
+      <Container size="3" px="6">
+        {data.title && (
+          <Heading
+            as="h2"
+            size={{ initial: '6', sm: '7' }}
+            mb="6"
+            align="center"
+            id={data.featuresId}
+          >
+            {data.title}
+          </Heading>
+        )}
+        <Grid columns={{ initial: '1', sm: '3' }} gap="4">
+          {data.items &&
+            data.items.map((block, i) => (
+              <Feature key={i} data={block} index={i} />
+            ))}
+        </Grid>
+      </Container>
     </Section>
   );
 };
-
-
