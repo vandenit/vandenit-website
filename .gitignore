@@ -33,6 +33,7 @@ public/admin/
 out/
 dist/tsconfig.tsbuildinfo
 tsconfig.tsbuildinfo
+dist/dogfood-output/
 
 # Factory sensor + evidence (untracked by design; spec.json IS tracked)
 .factory/evidence/
